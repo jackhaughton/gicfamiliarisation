@@ -242,7 +242,7 @@ static int enable_gic(void) {
     __asm__ volatile("mrs %0, icc_ctlr_el1" : "=r"(v));
     int num_bits_implemented = ((v >> 8) & 7) + 1;
     // Low bits are unimplemented
-    int expected_read = ((1 << num_bits_implemented) - 1) << (8 - num_bits_implemented);
+    uint64_t expected_read = ((1 << num_bits_implemented) - 1) << (8 - num_bits_implemented);
 
     // Set priority mask
     v = 0xFF;
