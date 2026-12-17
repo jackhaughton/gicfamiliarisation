@@ -13,6 +13,20 @@ The code runs on a QEMU virt machine.
 apt install qemu-system-arm gcc-aarch64-linux-gnu gdb-multiarch make git device-tree-compiler
 ```
 
+## Running
+
+From each stage directory:
+
+```
+make run
+```
+
+or to run with debugging enabled on port 1234:
+
+```
+make debug
+```
+
 ## Stages
 
 The code was written in a series of stages, each building on the last.
